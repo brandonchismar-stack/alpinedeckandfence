@@ -332,3 +332,41 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 /* ALPINE ANALYTICS END */
 
+
+/* ALPINE MOBILE MENU V1 */
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector("header.topbar");
+  const nav = header?.querySelector(".nav");
+  const links = nav?.querySelector(".nav-links");
+  const actions = nav?.querySelector(".nav-cta");
+  if (!header || !nav || !links || !actions) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "mobile-menu-toggle";
+  button.setAttribute("aria-controls", "alpine-mobile-navigation");
+  button.setAttribute("aria-expanded", "false");
+  button.setAttribute("aria-label", "Open navigation menu");
+  button.innerHTML = '<span class="mobile-menu-icon" aria-hidden="true">☰</span><span>Menu</span>';
+  links.id = "alpine-mobile-navigation";
+  nav.insertBefore(button, links);
+  header.classList.add("mobile-nav-enhanced");
+  const setOpen = open => {
+    header.classList.toggle("mobile-nav-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    button.querySelector(".mobile-menu-icon").textContent = open ? "×" : "☰";
+  };
+  button.addEventListener("click", () => setOpen(!header.classList.contains("mobile-nav-open")));
+  [links, actions].forEach(group => group.addEventListener("click", event => {
+    if (event.target.closest("a")) setOpen(false);
+  }));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && header.classList.contains("mobile-nav-open")) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (header.classList.contains("mobile-nav-open") && !header.contains(event.target)) setOpen(false);
+  });
+});

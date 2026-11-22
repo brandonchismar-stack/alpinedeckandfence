@@ -1078,3 +1078,23 @@ section{padding:38px 0 88px}
 #estimate-form form textarea{resize:vertical}
 #estimate-form form .button{width:100%;font:inherit}
 @media(max-width:760px){#estimate-form{scroll-margin-top:80px}}
+
+/* ALPINE COMPACT MOBILE HEADER: collapsible menu and no sticky overlay */
+.mobile-menu-toggle{display:none}
+@media(max-width:760px){
+  .topbar{position:relative;top:auto}
+  .topbar .nav{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;min-height:0;padding:10px 0}
+  .topbar .brand{min-width:0;gap:8px;flex:initial}
+  .topbar .brand .logo{height:50px;width:auto;max-width:56px;flex:0 0 auto}
+  .topbar .brand-text{min-width:0}
+  .topbar .brand-text small{font-size:.55rem;line-height:1.3;letter-spacing:.02em}
+  .topbar .brand-text span{font-size:clamp(.72rem,3.25vw,.9rem);line-height:1.25}
+  .topbar .mobile-menu-toggle{display:inline-flex;grid-column:2;grid-row:1;align-items:center;justify-content:center;gap:7px;min-width:78px;min-height:44px;padding:8px 10px;border:1px solid rgba(203,213,225,.27);border-radius:12px;background:rgba(20,44,68,.73);color:#f4f1eb;font:700 .88rem Montserrat,Arial,sans-serif;cursor:pointer}
+  .topbar .mobile-menu-toggle:focus-visible{outline:2px solid #aac9e4;outline-offset:2px}
+  .topbar .mobile-menu-icon{font:1.25rem/1 Arial,sans-serif}
+  .topbar.mobile-nav-enhanced .nav-links,.topbar.mobile-nav-enhanced .nav-cta{display:none}
+  .topbar.mobile-nav-enhanced.mobile-nav-open .nav-links{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:0 14px;margin-top:12px;padding-top:8px;border-top:1px solid rgba(203,213,225,.17)}
+  .topbar.mobile-nav-open .nav-links a{display:flex;align-items:center;min-height:44px;padding:10px 4px;font-size:.92rem;border-bottom:1px solid rgba(203,213,225,.09)}
+  .topbar.mobile-nav-enhanced.mobile-nav-open .nav-cta{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;margin:12px 0 4px}
+  .topbar.mobile-nav-open .nav-cta a{min-width:0;min-height:44px;padding:11px 8px;font-size:.78rem;text-align:center}
+}
