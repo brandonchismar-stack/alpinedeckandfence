@@ -869,6 +869,8 @@ body{
 
 h1,h2,h3,h4{letter-spacing:-.022em}
 h2{margin-bottom:16px}
+h2.compact-heading{font-size:clamp(1.15rem,1.7vw,1.4rem);margin-bottom:14px}
+.service-card h2.compact-heading,.contact-card h2.compact-heading,.project-card h2.compact-heading{margin-bottom:10px}
 p{color:var(--muted);line-height:1.72}
 section{padding:38px 0 88px}
 .section-header{margin-bottom:32px}
